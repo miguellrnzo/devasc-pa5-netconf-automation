@@ -1,0 +1,17 @@
+# Secrets
+.env
+
+# Script output (may contain device config)
+output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

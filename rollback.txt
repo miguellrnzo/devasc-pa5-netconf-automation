@@ -1,0 +1,15 @@
+Router reset (rollback) - returns the router to its original state (T16)
+Milo: replace the <...> values with the original values recorded in T05.
+
+configure terminal
+ hostname <original hostname, e.g. CSR1kv>
+ interface GigabitEthernet1
+  description <original description>
+ exit
+ no interface Loopback100
+end
+
+Check afterwards:
+ show running-config | include hostname
+ show running-config interface GigabitEthernet1
+ show ip interface brief

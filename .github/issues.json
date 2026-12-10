@@ -1,0 +1,386 @@
+[
+ {
+  "id": "T01",
+  "title": "T01 Kickoff meeting: confirm roles, deadline, check-in time, communication channel",
+  "body": "**Task T01** from the team plan. Owner: **Milo**.\n\n**Depends on:** nothing\n**Done when:** Roles and dates filled in this doc\n\n## Steps\n- [ ] Book a 30 to 45 minute call with all four members.\n- [ ] Walk through the tab \"00 Start Here\" together and confirm roles. Swap roles if someone is stronger elsewhere.\n- [ ] Confirm the submission deadline and write real dates into the Timeline section of \"00 Start Here\".\n- [ ] Agree on the daily check-in time and channel (the Webex space that Angelo creates in T03 can be the channel).\n- [ ] Agree on the decision rule (discuss, vote, Milo breaks ties) and the \"pull request plus one review\" rule.\n- [ ] Take notes: who attended, what was decided. These notes are evidence for team questions d and e.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: setup",
+   "owner: milo"
+  ],
+  "milestone": "M1 Setup and design",
+  "owners": [
+   "Milo"
+  ]
+ },
+ {
+  "id": "T02",
+  "title": "T02 Create GitHub repo, project board, labels and tickets",
+  "body": "**Task T02** from the team plan. Owner: **Milo**.\n\nFoundation task: Milo sets this up before sending the repo to the team, so everyone can start in parallel.\n\n**Depends on:** #1 (T01)\n**Done when:** Repo link shared; all tickets created\n\n## Steps\n- [ ] Create a repository (for example devasc-pa5-netconf-automation) and invite Carlos, Angelo and Tine as collaborators.\n- [ ] Add a README stub, a .gitignore for Python, and a main branch protection rule: changes through pull requests with one approval.\n- [ ] Create a GitHub Project board with columns Backlog, To do, In progress, In review, Done.\n- [ ] Create the labels, milestones and tickets listed in the \"GitHub Repo & Tickets\" tab. (Done by setup_github.py.)\n- [ ] Post the repo and board links in the Webex space and in this document.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: setup",
+   "owner: milo"
+  ],
+  "milestone": "M1 Setup and design",
+  "owners": [
+   "Milo"
+  ]
+ },
+ {
+  "id": "T03",
+  "title": "T03 Create Webex space for L1/L2 SEs, invite team, get token and room ID",
+  "body": "**Task T03** from the team plan. Owner: **Milo**.\n\nFoundation task: Milo sets this up before sending the repo to the team, so everyone can start in parallel.\n\n**Depends on:** #1 (T01)\n**Done when:** Test message posted in the space\n\n## Steps\n- [ ] In Webex, create a space named \"L1-L2 SE Team\" (it plays the role of the L1 and L2 support engineers group) and add all four members.\n- [ ] Sign in at developer.webex.com and copy your personal access token. It expires after 12 hours, so you will need a fresh one on test day and on recording day.\n- [ ] Run python3 l1_netconf_automation.py --rooms (with WEBEX_TOKEN set) to find the room ID of the space.\n- [ ] Send a test message using the Webex API (or the script) to confirm the token works.\n- [ ] Store the token and room ID only in your environment or a local .env file. Never commit them.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: setup",
+   "owner: milo"
+  ],
+  "milestone": "M1 Setup and design",
+  "owners": [
+   "Milo"
+  ]
+ },
+ {
+  "id": "T04",
+  "title": "T04 Set up lab: DEVASC VM and CSR1kv VM, check connectivity",
+  "body": "**Task T04** from the team plan. Owner: **Milo**.\n\n**Depends on:** nothing\n**Done when:** Ping and SSH from DEVASC VM to router work\n\n## Steps\n- [ ] Start the DEVASC VM and the CSR1kv VM from the course labs (or reserve a Cisco DevNet IOS XE sandbox and note its address and credentials).\n- [ ] Note the router IP. The course default is 192.168.56.101 with username cisco and password cisco123!.\n- [ ] From the DEVASC VM, run: ping 192.168.56.101, then ssh cisco@192.168.56.101.\n- [ ] Share the router address with the team in the Webex space. Share the password privately, not in Git.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: network",
+   "owner: milo",
+   "priority: high"
+  ],
+  "milestone": "M1 Setup and design",
+  "owners": [
+   "Milo"
+  ]
+ },
+ {
+  "id": "T05",
+  "title": "T05 Enable NETCONF on the router and verify port 830",
+  "body": "**Task T05** from the team plan. Owner: **Milo**.\n\n**Depends on:** #4 (T04)\n**Done when:** NETCONF hello received; original config recorded\n\n## Steps\n- [ ] On the router: configure terminal, netconf-yang, end.\n- [ ] Check: show platform software yang-management process. Every process should say Running.\n- [ ] From the DEVASC VM, test: ssh cisco@192.168.56.101 -p 830 -s netconf. You should receive a hello message listing capabilities. Press Ctrl+C to exit.\n- [ ] Record the original values that the app will change: hostname, the description on GigabitEthernet1 (show run interface GigabitEthernet1), and confirm Loopback100 does not exist. Write them in the Technical Guide tab under \"Original router values\".\n- [ ] Save a copy of the full show running-config as a text file in the repo folder evidence/ (no passwords: remove the secret and username lines).\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: network",
+   "owner: milo",
+   "priority: high"
+  ],
+  "milestone": "M1 Setup and design",
+  "owners": [
+   "Milo"
+  ]
+ },
+ {
+  "id": "T06",
+  "title": "T06 Install Python tools (ncclient, requests, pyang) on the DEVASC VM",
+  "body": "**Task T06** from the team plan. Owner: **Carlos**.\n\n**Depends on:** #4 (T04)\n**Done when:** Imports work; starter script runs to the prompt\n\n## Steps\n- [ ] On the DEVASC VM: pip3 install ncclient requests pyang\n- [ ] Clone the GitHub repo once Angelo creates it (T02) and copy the script from the \"Starter Code\" tab into it as l1_netconf_automation.py.\n- [ ] Run python3 l1_netconf_automation.py and check that it reaches the first prompt (press Ctrl+C to stop).\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: setup",
+   "owner: carlos"
+  ],
+  "milestone": "M1 Setup and design",
+  "owners": [
+   "Carlos"
+  ]
+ },
+ {
+  "id": "T07",
+  "title": "T07 Choose the three changes and write the reasons",
+  "body": "**Task T07** from the team plan. Owner: **Milo (all vote)**.\n\n**Depends on:** #1 (T01)\n**Done when:** Rubric Network Tasks a and b drafted\n\n## Steps\n- [ ] Present the proposal to the team: (1) GigabitEthernet1 description, (2) Loopback100 with 10.100.100.1/24, (3) hostname. The reasons are in the \"Rubric Answers (Draft)\" tab.\n- [ ] Let the team discuss alternatives (banner MOTD, NTP server, static route). Vote. Record the result and the reasons.\n- [ ] Update the Rubric Answers tab (Network Tasks a and b) if the choice changed.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: network",
+   "owner: milo"
+  ],
+  "milestone": "M1 Setup and design",
+  "owners": [
+   "Milo"
+  ]
+ },
+ {
+  "id": "T08",
+  "title": "T08 Research the YANG models and produce pyang trees",
+  "body": "**Task T08** from the team plan. Owner: **Carlos**.\n\n**Depends on:** #5 (T05), #6 (T06)\n**Done when:** Trees and explanation in Technical Guide\n\n## Steps\n- [ ] List the models the router supports. In Python: with manager.connect(...) as m: print each item of m.server_capabilities that contains ietf-interfaces, ietf-ip or Cisco-IOS-XE-native.\n- [ ] Download the model files: ietf-interfaces.yang, ietf-ip.yang (from github.com/YangModels/yang, folder standard/ietf/RFC) and Cisco-IOS-XE-native.yang (folder vendor/cisco/xe/<your IOS XE version>). Or fetch them from the router with m.get_schema(\"ietf-interfaces\").\n- [ ] Generate tree views: pyang -f tree ietf-interfaces.yang, and pyang -f tree ietf-ip.yang ietf-interfaces.yang.\n- [ ] Write a short explanation (5 to 8 sentences) in the Technical Guide tab under \"YANG models used\": what YANG is, the container interfaces, the list interface keyed by name, the leaves description, type and enabled, the ipv4 augmentation from ietf-ip, and why hostname needs the Cisco native model.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: code",
+   "owner: carlos",
+   "priority: high"
+  ],
+  "milestone": "M1 Setup and design",
+  "owners": [
+   "Carlos"
+  ]
+ },
+ {
+  "id": "T09",
+  "title": "T09 Define secret handling: .env.example, .gitignore, env vars",
+  "body": "**Task T09** from the team plan. Owner: **Tine**.\n\n**Depends on:** #2 (T02)\n**Done when:** Files merged; no secrets in repo\n\n## Steps\n- [ ] Create .env.example in the repo with the variable names only: ROUTER_HOST, ROUTER_PORT, ROUTER_USER, ROUTER_PASS, WEBEX_TOKEN, WEBEX_ROOM_ID.\n- [ ] Make sure .gitignore contains .env and output/.\n- [ ] Write a short \"Security\" section for the README: secrets in environment variables, Webex token expires after 12 hours, NETCONF runs over SSH (encrypted), L1 SEs never receive router credentials directly (only the app uses them).\n- [ ] Before each merge, check the diff for passwords or tokens.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: security",
+   "owner: tine"
+  ],
+  "milestone": "M1 Setup and design",
+  "owners": [
+   "Tine"
+  ]
+ },
+ {
+  "id": "T10",
+  "title": "T10 Build NETCONF workflow: get-config, 3 edit-configs, verify, get-config, diff",
+  "body": "**Task T10** from the team plan. Owner: **Carlos**.\n\n**Depends on:** #5 (T05), #7 (T07), #8 (T08)\n**Done when:** Script changes the router and verifies all 3 changes\n\n## Steps\n- [ ] Create a branch feature/netconf.\n- [ ] Using the starter script, confirm each step works against the real router: get-config of running before; edit-config for change 1; edit-config for change 2; edit-config for change 3; read back each change (verify); get-config of running after; the before/after diff file.\n- [ ] If the router rejects a payload (rpc-error), check the namespace and the element names against the pyang tree. Log every error and fix in the Problem Log.\n- [ ] Keep all router settings in environment variables (ROUTER_HOST, ROUTER_PORT, ROUTER_USER, ROUTER_PASS).\n- [ ] Open a pull request. Angelo reviews and merges.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: code",
+   "owner: carlos",
+   "priority: high"
+  ],
+  "milestone": "M2 Build and test",
+  "owners": [
+   "Carlos"
+  ]
+ },
+ {
+  "id": "T11",
+  "title": "T11 Build Webex notification function and room lookup",
+  "body": "**Task T11** from the team plan. Owner: **Angelo**.\n\n**Depends on:** #3 (T03)\n**Done when:** Message from the script appears in the space\n\n## Steps\n- [ ] Create a branch feature/webex.\n- [ ] Check the send_webex() and list_webex_rooms() functions in the starter script. The message must announce the update and list all three changes, who requested them and whether each was verified.\n- [ ] Handle errors clearly: missing token, 401 (expired token), 404 (wrong room ID).\n- [ ] Open a pull request. Carlos or Tine reviews it.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: code",
+   "owner: angelo"
+  ],
+  "milestone": "M2 Build and test",
+  "owners": [
+   "Angelo"
+  ]
+ },
+ {
+  "id": "T12",
+  "title": "T12 Write the test plan",
+  "body": "**Task T12** from the team plan. Owner: **Tine**.\n\n**Depends on:** #7 (T07)\n**Done when:** Test cases listed in Evidence tab\n\n## Steps\n- [ ] In the \"Evidence & Problem Log\" tab, complete the test cases table. Minimum cases:\n- TC1 normal run with default values: all three changes applied and verified, Webex message sent.\n- TC2 custom description typed by the L1 SE: the description on the router matches the input.\n- TC3 run twice in a row: second run still succeeds (changes are idempotent).\n- TC4 wrong router password: the script fails with a clear error, no changes made.\n- TC5 NETCONF disabled on the router: clear connection error.\n- TC6 Webex token missing or expired: router changes still succeed, the script reports the message was not sent.\n- TC7 the before/after diff file shows exactly the three changes.\n\nMinimal plan: TC1 (normal run), TC4 (wrong password) and TC6 (Webex token missing) are required; the others are optional.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: testing",
+   "owner: tine"
+  ],
+  "milestone": "M2 Build and test",
+  "owners": [
+   "Tine"
+  ]
+ },
+ {
+  "id": "T13",
+  "title": "T13 Integrate, review pull requests, write README",
+  "body": "**Task T13** from the team plan. Owner: **Angelo**.\n\n**Depends on:** #9 (T09), #10 (T10), #11 (T11)\n**Done when:** main branch runs end to end; README explains setup\n\n## Steps\n- [ ] Review and merge the pull requests from Carlos (T10) and Tine (T09). Leave real review comments; they are evidence of accountability.\n- [ ] Run the merged main branch end to end against the router.\n- [ ] Write the README: project purpose, requirements, setup (pip install, environment variables, enabling NETCONF), how to run, sample output, team members and roles.\n- [ ] Tag the release v1.0 when tests pass (after T15).\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: code",
+   "owner: angelo",
+   "priority: high"
+  ],
+  "milestone": "M2 Build and test",
+  "owners": [
+   "Angelo"
+  ]
+ },
+ {
+  "id": "T14",
+  "title": "T14 Run all tests and log defects",
+  "body": "**Task T14** from the team plan. Owner: **Tine**.\n\n**Depends on:** #12 (T12), #13 (T13)\n**Done when:** Test results recorded; defects ticketed\n\n## Steps\n- [ ] Run every test case. Record Pass or Fail and the actual result.\n- [ ] For each failure, create a GitHub issue with the label bug, steps to reproduce and the error text. Assign it to Carlos (NETCONF) or Angelo (Webex/integration).\n- [ ] Add each problem to the Problem Log.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: testing",
+   "owner: tine",
+   "priority: high"
+  ],
+  "milestone": "M2 Build and test",
+  "owners": [
+   "Tine"
+  ]
+ },
+ {
+  "id": "T15",
+  "title": "T15 Fix defects from testing",
+  "body": "**Task T15** from the team plan. Owner: **Carlos and Angelo**.\n\n**Depends on:** #14 (T14)\n**Done when:** All test cases pass\n\n## Steps (Carlos)\n- [ ] Fix every defect Tine logs that belongs to the NETCONF part. One branch and one pull request per fix, linked to its ticket.\n- [ ] Ask Tine to re-test each fix.\n\n## Steps (Angelo)\n- [ ] Fix every defect in the Webex or integration part. One pull request per fix, linked to its ticket.\n\n## Steps (Tine)\n- [ ] Re-run the failed test cases after each fix and update the results.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: bug",
+   "owner: carlos",
+   "owner: angelo",
+   "priority: high"
+  ],
+  "milestone": "M2 Build and test",
+  "owners": [
+   "Carlos",
+   "Angelo"
+  ]
+ },
+ {
+  "id": "T16",
+  "title": "T16 Write the router reset (rollback) steps or script",
+  "body": "**Task T16** from the team plan. Owner: **Milo**.\n\n**Depends on:** #5 (T05), #10 (T10)\n**Done when:** Router can be returned to the original config\n\n## Steps (Milo)\n- [ ] Write the CLI commands that undo the three changes, using the original values from T05. Example: configure terminal; hostname CSR1kv; interface GigabitEthernet1; description <original description>; exit; no interface Loopback100; end.\n- [ ] Put them in the Technical Guide tab under \"Reset the router\" and in the repo as rollback.txt.\n- [ ] Optional: ask Carlos whether to add a --rollback option to the script (ticket T16b on GitHub).\n\n## Steps (Carlos)\n- [ ] If the team agrees, add a --rollback argument that restores the original hostname and description and deletes Loopback100 (edit-config with operation=\"delete\" on the loopback interface).\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: network",
+   "owner: milo"
+  ],
+  "milestone": "M2 Build and test",
+  "owners": [
+   "Milo"
+  ]
+ },
+ {
+  "id": "T17",
+  "title": "T17 Reset router to baseline before the final run",
+  "body": "**Task T17** from the team plan. Owner: **Milo**.\n\n**Depends on:** #15 (T15), #16 (T16)\n**Done when:** show run matches the original config\n\n## Steps\n- [ ] Run the reset steps from T16.\n- [ ] Confirm with show run that the hostname, the GigabitEthernet1 description and the absence of Loopback100 match the original values.\n- [ ] Tell Tine and Carlos in the Webex space that the router is ready for the final run.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: network",
+   "owner: milo",
+   "priority: high"
+  ],
+  "milestone": "M3 Evidence and documentation",
+  "owners": [
+   "Milo"
+  ]
+ },
+ {
+  "id": "T18",
+  "title": "T18 Final run: capture all evidence screenshots",
+  "body": "**Task T18** from the team plan. Owner: **Tine (Carlos runs)**.\n\n**Depends on:** #17 (T17)\n**Done when:** All evidence items ticked in Evidence tab\n\n## Steps (Carlos)\n- [ ] Run the script once on the reset router while Tine captures the screenshots. Do not run it before Tine is ready, because the \"before\" output must show the original config.\n\n## Steps (Tine)\n- [ ] Follow the \"Evidence checklist\" in the \"Evidence & Problem Log\" tab and capture every item, including the CLI show run before and after.\n- [ ] Save the files in a shared Drive folder and in the repo folder evidence/ with clear names (01-running-config-before.png and so on).\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: testing",
+   "owner: tine",
+   "priority: high"
+  ],
+  "milestone": "M3 Evidence and documentation",
+  "owners": [
+   "Tine"
+  ]
+ },
+ {
+  "id": "T19",
+  "title": "T19 Export the YANG model trees and code listing for the document",
+  "body": "**Task T19** from the team plan. Owner: **Carlos**.\n\n**Depends on:** #8 (T08), #15 (T15)\n**Done when:** Images and text ready for slides and rubric\n\n## Steps\n- [ ] Save the pyang tree outputs as text and as screenshots for the slides.\n- [ ] Prepare a short code listing for the slides: the connect call, one edit-config payload, the verify function.\n- [ ] Give both to Tine for the slides and to Milo for the rubric evidence section.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: docs",
+   "owner: carlos"
+  ],
+  "milestone": "M3 Evidence and documentation",
+  "owners": [
+   "Carlos"
+  ]
+ },
+ {
+  "id": "T20",
+  "title": "T20 Each member writes personal reflection notes",
+  "body": "**Task T20** from the team plan. Owner: **All**.\n\n**Depends on:** #18 (T18)\n**Done when:** Notes filled in each member tab\n\n## Steps\n- [ ] Each member fills the \"My reflection notes\" section in their own tab of the team doc.\n- [ ] Use real events: what worked, team problems, technical problems, what you learned.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: docs",
+   "owner: milo",
+   "owner: carlos",
+   "owner: angelo",
+   "owner: tine"
+  ],
+  "milestone": "M3 Evidence and documentation",
+  "owners": [
+   "Milo",
+   "Carlos",
+   "Angelo",
+   "Tine"
+  ]
+ },
+ {
+  "id": "T21",
+  "title": "T21 Fill rubric: Network Tasks a and b, roles table, strategy",
+  "body": "**Task T21** from the team plan. Owner: **Milo**.\n\n**Depends on:** #7 (T07), #13 (T13)\n**Done when:** Sections complete in Rubric Answers tab\n\n## Steps\n- [ ] In the \"Rubric Answers (Draft)\" tab, finalise Network Tasks a and b.\n- [ ] Fill the roles table with each member's role, knowledge and skill set. Ask each member to confirm their row.\n- [ ] Finalise the Strategy / Project Plan paragraph so it matches what the team actually did.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: docs",
+   "owner: milo"
+  ],
+  "milestone": "M3 Evidence and documentation",
+  "owners": [
+   "Milo"
+  ]
+ },
+ {
+  "id": "T22",
+  "title": "T22 Write technical reflection and team questions a to f",
+  "body": "**Task T22** from the team plan. Owner: **Milo (with all)**.\n\n**Depends on:** #20 (T20)\n**Done when:** Sections complete in Rubric Answers tab\n\n## Steps\n- [ ] Read every member's \"My reflection notes\" section and the Problem Log.\n- [ ] Write the technical reflection (issues, how solved, what was learned) in the Rubric Answers tab.\n- [ ] Write answers to team questions a to f. Use real events from the notes and the Problem Log.\n- [ ] Ask every member to read the answers and comment within one day.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: docs",
+   "owner: milo"
+  ],
+  "milestone": "M3 Evidence and documentation",
+  "owners": [
+   "Milo"
+  ]
+ },
+ {
+  "id": "T23",
+  "title": "T23 Build the slides",
+  "body": "**Task T23** from the team plan. Owner: **Tine**.\n\n**Depends on:** #18 (T18), #19 (T19), #22 (T22)\n**Done when:** Deck reviewed by all members\n\n## Steps\n- [ ] Follow the slide outline in the \"Presentation Plan\" tab.\n- [ ] Use one clean template; put code in a monospace font; make screenshots readable (crop to the important part).\n- [ ] Share the deck with everyone for review one day before the rehearsal.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: presentation",
+   "owner: tine",
+   "priority: high"
+  ],
+  "milestone": "M4 Presentation and submission",
+  "owners": [
+   "Tine"
+  ]
+ },
+ {
+  "id": "T24",
+  "title": "T24 Rehearse the presentation (optional if short on time)",
+  "body": "**Task T24** from the team plan. Owner: **All**.\n\n**Depends on:** #23 (T23)\n**Done when:** One full timed run done\n\n## Steps\n- [ ] Optional: one timed run of the full presentation (target 10 to 12 minutes).\n- [ ] If time is short, record directly (T25) and redo only the parts that need it.\n\n## Steps (Milo)\n- [ ] Join the rehearsal and the recording. Your presentation parts are listed below.\n\n## Steps (Tine)\n- [ ] Organise the rehearsal with a timer (target 10 to 12 minutes).\n- [ ] Record with Zoom, Teams or OBS; each member shares their screen for their own slides.\n- [ ] Edit the recording: cut dead time, check the audio, add the title slide.\n- [ ] Export as MP4 and upload where the instructor requires (or YouTube unlisted / Google Drive with \"anyone with the link\"). Check the link in a private browser window.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: presentation",
+   "owner: milo",
+   "owner: carlos",
+   "owner: angelo",
+   "owner: tine"
+  ],
+  "milestone": "M4 Presentation and submission",
+  "owners": [
+   "Milo",
+   "Carlos",
+   "Angelo",
+   "Tine"
+  ]
+ },
+ {
+  "id": "T25",
+  "title": "T25 Record the video (each member presents their part)",
+  "body": "**Task T25** from the team plan. Owner: **All**.\n\n**Depends on:** #24 (T24)\n**Done when:** Raw recording saved\n\n## Steps\n- [ ] Record with Zoom, Teams or OBS; each member shares their screen for their own slides.\n- [ ] Every member must speak in the video.\n- [ ] Get a fresh Webex token first if the demo is live.\n\n## Steps (Milo)\n- [ ] Join the rehearsal and the recording. Your presentation parts are listed below.\n\n## Steps (Tine)\n- [ ] Organise the rehearsal with a timer (target 10 to 12 minutes).\n- [ ] Record with Zoom, Teams or OBS; each member shares their screen for their own slides.\n- [ ] Edit the recording: cut dead time, check the audio, add the title slide.\n- [ ] Export as MP4 and upload where the instructor requires (or YouTube unlisted / Google Drive with \"anyone with the link\"). Check the link in a private browser window.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: presentation",
+   "owner: milo",
+   "owner: carlos",
+   "owner: angelo",
+   "owner: tine",
+   "priority: high"
+  ],
+  "milestone": "M4 Presentation and submission",
+  "owners": [
+   "Milo",
+   "Carlos",
+   "Angelo",
+   "Tine"
+  ]
+ },
+ {
+  "id": "T26",
+  "title": "T26 Edit, export and upload the video",
+  "body": "**Task T26** from the team plan. Owner: **Tine**.\n\n**Depends on:** #25 (T25)\n**Done when:** Video link works for the instructor\n\n## Steps\n- [ ] Organise the rehearsal with a timer (target 10 to 12 minutes).\n- [ ] Record with Zoom, Teams or OBS; each member shares their screen for their own slides.\n- [ ] Edit the recording: cut dead time, check the audio, add the title slide.\n- [ ] Export as MP4 and upload where the instructor requires (or YouTube unlisted / Google Drive with \"anyone with the link\"). Check the link in a private browser window.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: presentation",
+   "owner: tine",
+   "priority: high"
+  ],
+  "milestone": "M4 Presentation and submission",
+  "owners": [
+   "Tine"
+  ]
+ },
+ {
+  "id": "T27",
+  "title": "T27 Final check against the checklist and submit",
+  "body": "**Task T27** from the team plan. Owner: **Milo**.\n\n**Depends on:** #21 (T21), #22 (T22), #26 (T26)\n**Done when:** Rubric docx, video, code link submitted\n\n## Steps\n- [ ] Go through the \"Final submission checklist\" in the \"Evidence & Problem Log\" tab and tick every item.\n- [ ] Copy the final answers from the Rubric Answers tab into Project_Activity_5_Rubric.docx and insert the evidence screenshots.\n- [ ] Submit the rubric document, the video link and the GitHub link (plus the .py file if an upload is required).\n- [ ] Post in the Webex space that the project was submitted.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "labels": [
+   "type: docs",
+   "owner: milo",
+   "priority: high"
+  ],
+  "milestone": "M4 Presentation and submission",
+  "owners": [
+   "Milo"
+  ]
+ }
+]
