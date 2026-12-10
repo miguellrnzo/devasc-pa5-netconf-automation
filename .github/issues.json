@@ -218,8 +218,8 @@
  },
  {
   "id": "T17",
-  "title": "T17 Reset router to baseline before the final run",
-  "body": "**Task T17** from the team plan. Owner: **Milo**.\n\n**Depends on:** #15 (T15), #16 (T16)\n**Done when:** show run matches the original config\n\n## Steps\n- [ ] Run the reset steps from T16.\n- [ ] Confirm with show run that the hostname, the GigabitEthernet1 description and the absence of Loopback100 match the original values.\n- [ ] Tell Tine and Carlos in the Webex space that the router is ready for the final run.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "title": "T17 Reset Milo's router (192.168.56.104) to baseline before the final run",
+  "body": "**Task T17** from the team plan. Owner: **Milo**.\n\n**Depends on:** #15 (T15), #16 (T16)\n**Done when:** show run matches the original config\n\n## Steps\n- [ ] Run the reset steps from rollback.txt on your router (192.168.56.104). The final run and all evidence use your router and your computer.\n- [ ] Confirm with show run that the hostname, the GigabitEthernet1 description and the absence of Loopback100 match the original values.\n- [ ] Tell the team in the group chat that the router is ready, then run the script yourself (T18) while Tine captures over screen share.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
   "labels": [
    "type: network",
    "owner: milo",
@@ -232,15 +232,17 @@
  },
  {
   "id": "T18",
-  "title": "T18 Final run: capture all evidence screenshots",
-  "body": "**Task T18** from the team plan. Owner: **Tine (Carlos runs)**.\n\n**Depends on:** #17 (T17)\n**Done when:** All evidence items ticked in Evidence tab\n\n## Steps (Carlos)\n- [ ] Run the script once on the reset router while Tine captures the screenshots. Do not run it before Tine is ready, because the \"before\" output must show the original config.\n\n## Steps (Tine)\n- [ ] Follow the \"Evidence checklist\" in the \"Evidence & Problem Log\" tab and capture every item, including the CLI show run before and after.\n- [ ] Save the files in a shared Drive folder and in the repo folder evidence/ with clear names (01-running-config-before.png and so on).\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "title": "T18 Final run on Milo's computer and router: capture all evidence screenshots",
+  "body": "**Task T18** from the team plan. Owner: **Milo runs, Tine captures**.\n\n**Depends on:** #17 (T17)\n**Done when:** All evidence items ticked in Evidence tab\n\n## Steps (Milo)\n- [ ] Start a call (Zoom or Google Meet), share your screen, and start the screen recording.\n- [ ] In the CSR1kv console: show running-config (evidence 01, before).\n- [ ] Set ROUTER_HOST=192.168.56.104, WEBEX_TOKEN (fresh) and WEBEX_ROOM_ID, then run python l1_netconf_automation.py.\n- [ ] Let the script finish all 5 steps; keep the output on screen while Tine captures each part.\n- [ ] In the CSR1kv console: show running-config again (evidence 07, after).\n- [ ] Show the message in the Webex space (evidence 08).\n\n## Steps (Carlos)\n- [ ] Milo runs the final demo on his own router and computer. Make sure your NETCONF code already works on your own lab first (T10, T15), and be ready on the call to help if the run fails.\n\n## Steps (Tine)\n- [ ] Follow the \"Evidence checklist\" in the \"Evidence & Problem Log\" tab and capture every item, including the CLI show run before and after.\n- [ ] Save the files in a shared Drive folder and in the repo folder evidence/ with clear names (01-running-config-before.png and so on).\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
   "labels": [
    "type: testing",
+   "owner: milo",
    "owner: tine",
    "priority: high"
   ],
   "milestone": "M3 Evidence and documentation",
   "owners": [
+   "Milo",
    "Tine"
   ]
  },
@@ -338,7 +340,7 @@
  {
   "id": "T25",
   "title": "T25 Record the video (each member presents their part)",
-  "body": "**Task T25** from the team plan. Owner: **All**.\n\n**Depends on:** #24 (T24)\n**Done when:** Raw recording saved\n\n## Steps\n- [ ] Record with Zoom, Teams or OBS; each member shares their screen for their own slides.\n- [ ] Every member must speak in the video.\n- [ ] Get a fresh Webex token first if the demo is live.\n\n## Steps (Milo)\n- [ ] Join the rehearsal and the recording. Your presentation parts are listed below.\n\n## Steps (Tine)\n- [ ] Organise the rehearsal with a timer (target 10 to 12 minutes).\n- [ ] Record with Zoom, Teams or OBS; each member shares their screen for their own slides.\n- [ ] Edit the recording: cut dead time, check the audio, add the title slide.\n- [ ] Export as MP4 and upload where the instructor requires (or YouTube unlisted / Google Drive with \"anyone with the link\"). Check the link in a private browser window.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "body": "**Task T25** from the team plan. Owner: **All**.\n\n**Depends on:** #24 (T24)\n**Done when:** Raw recording saved\n\n## Steps\n- [ ] Record in one Zoom or Google Meet call (use its record button): one person shares the slides, each member speaks on their own slides.\n- [ ] Demo part: Milo shares his screen and runs the script live on his router, or plays the T18 screen recording.\n- [ ] Every member must speak in the video.\n- [ ] Get a fresh Webex token first if the demo is live.\n\n## Steps (Milo)\n- [ ] Join the rehearsal and the recording. Your presentation parts are listed below.\n\n## Steps (Tine)\n- [ ] Organise the rehearsal with a timer (target 10 to 12 minutes).\n- [ ] Record with Zoom, Teams or OBS; each member shares their screen for their own slides.\n- [ ] Edit the recording: cut dead time, check the audio, add the title slide.\n- [ ] Export as MP4 and upload where the instructor requires (or YouTube unlisted / Google Drive with \"anyone with the link\"). Check the link in a private browser window.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
   "labels": [
    "type: presentation",
    "owner: milo",
