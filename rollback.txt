@@ -1,10 +1,14 @@
 Router reset (rollback) - returns the router to its original state (T16)
-Milo: replace the <...> values with the original values recorded in T05.
+Original values recorded by Milo (T05): hostname CSR1kv, GigabitEthernet1 has no
+description (IP 192.168.56.104/24), Loopback100 does not exist (only Loopback1 10.1.1.1).
 
+Type in the CSR1kv console:
+
+enable
 configure terminal
- hostname <original hostname, e.g. CSR1kv>
+ hostname CSR1kv
  interface GigabitEthernet1
-  description <original description>
+  no description
  exit
  no interface Loopback100
 end
@@ -13,3 +17,6 @@ Check afterwards:
  show running-config | include hostname
  show running-config interface GigabitEthernet1
  show ip interface brief
+
+Note: your router's IP may differ. Check it with "show ip interface brief"
+and set ROUTER_HOST to that IP before running the script.

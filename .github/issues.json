@@ -2,7 +2,7 @@
  {
   "id": "T01",
   "title": "T01 Kickoff meeting: confirm roles, deadline, check-in time, communication channel",
-  "body": "**Task T01** from the team plan. Owner: **Milo**.\n\n**Depends on:** nothing\n**Done when:** Roles and dates filled in this doc\n\n## Steps\n- [ ] Book a 30 to 45 minute call with all four members.\n- [ ] Walk through the tab \"00 Start Here\" together and confirm roles. Swap roles if someone is stronger elsewhere.\n- [ ] Confirm the submission deadline and write real dates into the Timeline section of \"00 Start Here\".\n- [ ] Agree on the daily check-in time and channel (the Webex space that Angelo creates in T03 can be the channel).\n- [ ] Agree on the decision rule (discuss, vote, Milo breaks ties) and the \"pull request plus one review\" rule.\n- [ ] Take notes: who attended, what was decided. These notes are evidence for team questions d and e.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "body": "**Task T01** from the team plan. Owner: **Milo**.\n\n**Depends on:** nothing\n**Done when:** Roles and dates filled in this doc\n\n## Steps\n- [ ] Post the kickoff message in the group chat with the repo and doc links (a call is optional).\n- [ ] Ask everyone to read \"00 Start Here\" and their own tab, and to confirm their role in the chat.\n- [ ] Confirm the submission deadline and write real dates into the Timeline section of \"00 Start Here\".\n- [ ] Agree where updates go (the group chat or the Webex space from T03) and how often (every day or two).\n- [ ] Agree on the decision rule (discuss, vote, Milo breaks ties) and the \"pull request plus one review\" rule.\n- [ ] Keep the chat thread: it is the evidence for team questions d and e.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
   "labels": [
    "type: setup",
    "owner: milo"
@@ -69,7 +69,7 @@
  {
   "id": "T06",
   "title": "T06 Install Python tools (ncclient, requests, pyang) on the DEVASC VM",
-  "body": "**Task T06** from the team plan. Owner: **Carlos**.\n\n**Depends on:** #4 (T04)\n**Done when:** Imports work; starter script runs to the prompt\n\n## Steps\n- [ ] On the DEVASC VM: pip3 install ncclient requests pyang\n- [ ] Clone the GitHub repo once Angelo creates it (T02) and copy the script from the \"Starter Code\" tab into it as l1_netconf_automation.py.\n- [ ] Run python3 l1_netconf_automation.py and check that it reaches the first prompt (press Ctrl+C to stop).\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "body": "**Task T06** from the team plan. Owner: **Carlos**.\n\n**Depends on:** #4 (T04)\n**Done when:** Imports work; starter script runs to the prompt\n\n## Steps\n- [ ] On the DEVASC VM: pip3 install ncclient requests pyang\n- [ ] Clone the GitHub repo that Milo created (T02): git clone https://github.com/miguellrnzo/devasc-pa5-netconf-automation.git, then cd into it. The script l1_netconf_automation.py is already there, so there is nothing to copy.\n- [ ] Run python3 l1_netconf_automation.py and check that it reaches the first prompt (press Ctrl+C to stop).\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
   "labels": [
    "type: setup",
    "owner: carlos"
@@ -108,8 +108,8 @@
  },
  {
   "id": "T09",
-  "title": "T09 Define secret handling: .env.example, .gitignore, env vars",
-  "body": "**Task T09** from the team plan. Owner: **Tine**.\n\n**Depends on:** #2 (T02)\n**Done when:** Files merged; no secrets in repo\n\n## Steps\n- [ ] Create .env.example in the repo with the variable names only: ROUTER_HOST, ROUTER_PORT, ROUTER_USER, ROUTER_PASS, WEBEX_TOKEN, WEBEX_ROOM_ID.\n- [ ] Make sure .gitignore contains .env and output/.\n- [ ] Write a short \"Security\" section for the README: secrets in environment variables, Webex token expires after 12 hours, NETCONF runs over SSH (encrypted), L1 SEs never receive router credentials directly (only the app uses them).\n- [ ] Before each merge, check the diff for passwords or tokens.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "title": "T09 Check secret handling: .env.example, .gitignore, env vars (files already in repo)",
+  "body": "**Task T09** from the team plan. Owner: **Tine**.\n\n**Depends on:** #2 (T02)\n**Done when:** Files checked; no secrets in repo\n\n## Steps\n- [ ] Check .env.example in the repo (Milo already added it): it must list only the variable names ROUTER_HOST, ROUTER_PORT, ROUTER_USER, ROUTER_PASS, WEBEX_TOKEN, WEBEX_ROOM_ID.\n- [ ] Make sure .gitignore contains .env and output/.\n- [ ] Review the \"Security\" section of the README (a draft is already there) and make sure it covers: secrets in environment variables, Webex token expires after 12 hours, NETCONF runs over SSH (encrypted), L1 SEs never receive router credentials directly (only the app uses them).\n- [ ] Before each merge, check the diff for passwords or tokens.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
   "labels": [
    "type: security",
    "owner: tine"
@@ -149,7 +149,7 @@
  {
   "id": "T12",
   "title": "T12 Write the test plan",
-  "body": "**Task T12** from the team plan. Owner: **Tine**.\n\n**Depends on:** #7 (T07)\n**Done when:** Test cases listed in Evidence tab\n\n## Steps\n- [ ] In the \"Evidence & Problem Log\" tab, complete the test cases table. Minimum cases:\n- TC1 normal run with default values: all three changes applied and verified, Webex message sent.\n- TC2 custom description typed by the L1 SE: the description on the router matches the input.\n- TC3 run twice in a row: second run still succeeds (changes are idempotent).\n- TC4 wrong router password: the script fails with a clear error, no changes made.\n- TC5 NETCONF disabled on the router: clear connection error.\n- TC6 Webex token missing or expired: router changes still succeed, the script reports the message was not sent.\n- TC7 the before/after diff file shows exactly the three changes.\n\nMinimal plan: TC1 (normal run), TC4 (wrong password) and TC6 (Webex token missing) are required; the others are optional.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "body": "**Task T12** from the team plan. Owner: **Tine**.\n\n**Depends on:** #7 (T07)\n**Done when:** Test cases listed in Evidence tab\n\n## Steps\n- [ ] In the \"Evidence & Problem Log\" tab, complete the test cases table. TC1, TC4 and TC6 are required; the others are optional:\n- TC1 normal run with default values: all three changes applied and verified, Webex message sent.\n- TC2 custom description typed by the L1 SE: the description on the router matches the input.\n- TC3 run twice in a row: second run still succeeds (changes are idempotent).\n- TC4 wrong router password: the script fails with a clear error, no changes made.\n- TC5 NETCONF disabled on the router: clear connection error.\n- TC6 Webex token missing or expired: router changes still succeed, the script reports the message was not sent.\n- TC7 the before/after diff file shows exactly the three changes.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
   "labels": [
    "type: testing",
    "owner: tine"
@@ -161,8 +161,8 @@
  },
  {
   "id": "T13",
-  "title": "T13 Integrate, review pull requests, write README",
-  "body": "**Task T13** from the team plan. Owner: **Angelo**.\n\n**Depends on:** #9 (T09), #10 (T10), #11 (T11)\n**Done when:** main branch runs end to end; README explains setup\n\n## Steps\n- [ ] Review and merge the pull requests from Carlos (T10) and Tine (T09). Leave real review comments; they are evidence of accountability.\n- [ ] Run the merged main branch end to end against the router.\n- [ ] Write the README: project purpose, requirements, setup (pip install, environment variables, enabling NETCONF), how to run, sample output, team members and roles.\n- [ ] Tag the release v1.0 when tests pass (after T15).\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "title": "T13 Integrate, review pull requests, update README",
+  "body": "**Task T13** from the team plan. Owner: **Angelo**.\n\n**Depends on:** #9 (T09), #10 (T10), #11 (T11)\n**Done when:** main branch runs end to end; README explains setup\n\n## Steps\n- [ ] Review and merge the pull requests from Carlos (T10) and any from Tine (T09). Leave real review comments; they are evidence of accountability.\n- [ ] Run the merged main branch end to end against the router.\n- [ ] Update the README (Milo added a full draft): fix anything that changed and add sample output from a real run.\n- [ ] Tag the release v1.0 when tests pass (after T15).\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
   "labels": [
    "type: code",
    "owner: angelo",
@@ -205,8 +205,8 @@
  },
  {
   "id": "T16",
-  "title": "T16 Write the router reset (rollback) steps or script",
-  "body": "**Task T16** from the team plan. Owner: **Milo**.\n\n**Depends on:** #5 (T05), #10 (T10)\n**Done when:** Router can be returned to the original config\n\n## Steps (Milo)\n- [ ] Write the CLI commands that undo the three changes, using the original values from T05. Example: configure terminal; hostname CSR1kv; interface GigabitEthernet1; description <original description>; exit; no interface Loopback100; end.\n- [ ] Put them in the Technical Guide tab under \"Reset the router\" and in the repo as rollback.txt.\n- [ ] Optional: ask Carlos whether to add a --rollback option to the script (ticket T16b on GitHub).\n\n## Steps (Carlos)\n- [ ] If the team agrees, add a --rollback argument that restores the original hostname and description and deletes Loopback100 (edit-config with operation=\"delete\" on the loopback interface).\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "title": "T16 Fill in rollback.txt with the original values",
+  "body": "**Task T16** from the team plan. Owner: **Milo**.\n\n**Depends on:** #5 (T05), #10 (T10)\n**Done when:** Router can be returned to the original config\n\n## Steps (Milo)\n- [ ] Write the CLI commands that undo the three changes, using the original values from T05. Example: configure terminal; hostname CSR1kv; interface GigabitEthernet1; description <original description>; exit; no interface Loopback100; end.\n- [ ] Fill them into rollback.txt in the repo (the template is already there) and into the Technical Guide tab under \"Reset the router\".\n- [ ] Optional: ask Carlos whether to add a --rollback option to the script (T16b, listed in the T16 issue).\n\n## Steps (Carlos)\n- [ ] If the team agrees, add a --rollback argument that restores the original hostname and description and deletes Loopback100 (edit-config with operation=\"delete\" on the loopback interface).\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
   "labels": [
    "type: network",
    "owner: milo"
@@ -318,7 +318,7 @@
  },
  {
   "id": "T24",
-  "title": "T24 Rehearse the presentation (optional if short on time)",
+  "title": "T24 Rehearse the presentation (optional)",
   "body": "**Task T24** from the team plan. Owner: **All**.\n\n**Depends on:** #23 (T23)\n**Done when:** One full timed run done\n\n## Steps\n- [ ] Optional: one timed run of the full presentation (target 10 to 12 minutes).\n- [ ] If time is short, record directly (T25) and redo only the parts that need it.\n\n## Steps (Milo)\n- [ ] Join the rehearsal and the recording. Your presentation parts are listed below.\n\n## Steps (Tine)\n- [ ] Organise the rehearsal with a timer (target 10 to 12 minutes).\n- [ ] Record with Zoom, Teams or OBS; each member shares their screen for their own slides.\n- [ ] Edit the recording: cut dead time, check the audio, add the title slide.\n- [ ] Export as MP4 and upload where the instructor requires (or YouTube unlisted / Google Drive with \"anyone with the link\"). Check the link in a private browser window.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
   "labels": [
    "type: presentation",
