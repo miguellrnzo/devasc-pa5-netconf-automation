@@ -45,7 +45,7 @@ Set your settings as environment variables (copy `.env.example` to `.env` for re
 export ROUTER_HOST=192.168.56.101
 export ROUTER_PORT=830
 export ROUTER_USER=cisco
-export ROUTER_PASS='cisco123!'
+export ROUTER_PASS='<router password>'
 export WEBEX_TOKEN='<your token>'
 export WEBEX_ROOM_ID='<room id>'
 ```
