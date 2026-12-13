@@ -30,6 +30,7 @@ from datetime import datetime
 
 import requests
 from ncclient import manager
+from ncclient.operations import RPCError
 
 # ---------------------------------------------------------------------------
 # Settings (defaults match the DEVASC CSR1kv lab VM; change if yours differ)
@@ -164,7 +165,13 @@ def save(filename, content):
 
 
 def edit(m, payload, label):
-    reply = m.edit_config(target="running", config=payload)
+    try:
+        reply = m.edit_config(target="running", config=payload)
+    except RPCError as err:
+        print(f"  [FAILED] {label}")
+        print(f"    rpc-error: {err.tag or ''} {err.message or err}".rstrip())
+        print("    Check the namespace and element names against the pyang tree.")
+        return False
     status = "OK" if reply.ok else "FAILED"
     print(f"  [{status}] {label}")
     if not reply.ok:
@@ -174,7 +181,11 @@ def edit(m, payload, label):
 
 def verify(m, xml_filter, expected_values, label):
     """Read the change back from the device and confirm the values are there."""
-    data = get_running(m, xml_filter)
+    try:
+        data = get_running(m, xml_filter)
+    except RPCError as err:
+        print(f"  [NOT VERIFIED] {label} - rpc-error: {err.message or err}")
+        return False
     missing = [v for v in expected_values if v not in data]
     if missing:
         print(f"  [NOT VERIFIED] {label} - missing: {missing}")
