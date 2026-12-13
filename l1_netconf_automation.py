@@ -38,7 +38,7 @@ ROUTER = {
     "host": os.getenv("ROUTER_HOST", "192.168.56.101"),
     "port": int(os.getenv("ROUTER_PORT", "830")),
     "username": os.getenv("ROUTER_USER", "cisco"),
-    "password": os.getenv("ROUTER_PASS", "cisco123!"),
+    "password": os.getenv("ROUTER_PASS", ""),
     "hostkey_verify": False,
     "device_params": {"name": "iosxe"},  # use "csr" on older ncclient versions
     "timeout": 60,
@@ -217,6 +217,10 @@ def main():
     if "--rooms" in sys.argv:
         list_webex_rooms()
         return
+
+    if not ROUTER["password"]:
+        sys.exit("ROUTER_PASS is not set. Set it as an environment variable "
+                 "(see .env.example) and run the script again.")
 
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
 
