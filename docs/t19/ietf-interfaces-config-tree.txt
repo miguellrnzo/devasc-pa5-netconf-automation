@@ -1,0 +1,8 @@
+module: ietf-interfaces
+  +--rw interfaces
+     +--rw interface* [name]
+        +--rw name                        string
+        +--rw description?                string
+        +--rw type                        identityref
+        +--rw enabled?                    boolean
+        +--rw link-up-down-trap-enable?   enumeration {if-mib}?
