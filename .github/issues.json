@@ -41,7 +41,7 @@
  {
   "id": "T04",
   "title": "T04 Set up lab: DEVASC VM and CSR1kv VM, check connectivity",
-  "body": "**Task T04** from the team plan. Owner: **Milo**.\n\n**Depends on:** nothing\n**Done when:** Ping and SSH from DEVASC VM to router work\n\n## Steps\n- [ ] Start the DEVASC VM and the CSR1kv VM from the course labs (or reserve a Cisco DevNet IOS XE sandbox and note its address and credentials).\n- [ ] Note the router IP. The course default is 192.168.56.101 with username cisco and password cisco123!.\n- [ ] From the DEVASC VM, run: ping 192.168.56.101, then ssh cisco@192.168.56.101.\n- [ ] Share the router address with the team in the Webex space. Share the password privately, not in Git.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
+  "body": "**Task T04** from the team plan. Owner: **Milo**.\n\n**Depends on:** nothing\n**Done when:** Ping and SSH from DEVASC VM to router work\n\n## Steps\n- [ ] Start the DEVASC VM and the CSR1kv VM from the course labs (or reserve a Cisco DevNet IOS XE sandbox and note its address and credentials).\n- [ ] Note the router IP. The course default is 192.168.56.101 with username cisco. Get the password from the team privately, never in Git.\n- [ ] From the DEVASC VM, run: ping 192.168.56.101, then ssh cisco@192.168.56.101.\n- [ ] Share the router address with the team in the Webex space. Share the password privately, not in Git.\n\nSteps, context and the Technical Guide are in the team doc: https://docs.google.com/document/d/11-Wty8VxwFm6GOLr36NZeMjzJ98lGpHHtBSKDjYQPfE/edit",
   "labels": [
    "type: network",
    "owner: milo",
