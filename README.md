@@ -66,6 +66,47 @@ The script asks for the interface, the new description, the hostname and the eng
 
 To return the router to its original state, use the commands in `rollback.txt`.
 
+## Sample output
+
+A real run on our demo router (CSR1kv, 192.168.56.104), shortened:
+
+```
+STEP 2: Applying three configuration changes
+  [OK] Change 1: description on GigabitEthernet1
+  [OK] Change 2: create Loopback100 10.100.100.1/255.255.255.0
+  [OK] Change 3: hostname CSR1kv-DEVASC
+
+STEP 3: Verifying the changes
+  [VERIFIED] Change 1 - interface description
+  [VERIFIED] Change 2 - loopback interface
+  [VERIFIED] Change 3 - hostname
+
+Differences (before -> after)
+-      <hostname>CSR1kv</hostname>
++      <hostname>CSR1kv-DEVASC</hostname>
++          <description>Customer link - updated by L1 SE automation</description>
++          <name>100</name>
++          <description>Management loopback - created by NETCONF</description>
++                <address>10.100.100.1</address>
+
+STEP 5: Notifying L1/L2 SEs on Webex Teams
+  Message sent to Webex (message id: ...)
+Finished: SUCCESS
+```
+
+## Troubleshooting
+
+| Error | Cause | Fix |
+|---|---|---|
+| `Could not open socket to <ip>:830` | Router VM is off, NETCONF not ready yet, or wrong IP | Start the CSR1kv VM, wait a few minutes, check the IP with `show ip interface brief`, test with `Test-NetConnection <ip> -Port 830` |
+| `Incompatible ssh peer (no acceptable host key)` | paramiko 5 no longer accepts the router's ssh-rsa host key | `pip install -r requirements.txt` (pins `paramiko<4`) |
+| `AuthenticationError` | Wrong `ROUTER_USER` / `ROUTER_PASS` | Set the right credentials |
+| `ROUTER_PASS is not set` | Password environment variable missing | Set `ROUTER_PASS` before running |
+| Webex `401` | Token expired (tokens last 12 hours) | Copy a fresh token from developer.webex.com |
+| `[NOT VERIFIED] ... rpc-error` | The router rejected a read or write | Check the XML against the pyang trees in `yang/` |
+
+Your router's IP may differ from the default 192.168.56.101: check it with `show ip interface brief` and set `ROUTER_HOST`.
+
 ## Security
 
 - Router credentials and the Webex token are read from environment variables, never stored in the code or in Git.

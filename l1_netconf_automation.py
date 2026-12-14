@@ -112,6 +112,17 @@ def payload_hostname(hostname):
 </config>"""
 
 
+def filter_description(name):
+    """Read back only the interface description (fix for issue #32: reading the
+    whole interface fails on routers whose interface also has an IPv6 address)."""
+    return f"""
+<filter>
+  <interfaces xmlns="{NS_IF}">
+    <interface><name>{name}</name><description/></interface>
+  </interfaces>
+</filter>"""
+
+
 def filter_interface(name):
     return f"""
 <filter>
@@ -266,7 +277,7 @@ def main():
         # Step 3 - verify each change
         banner("STEP 3: Verifying the changes")
         checks = [
-            verify(m, filter_interface(interface), [description],
+            verify(m, filter_description(interface), [description],
                    "Change 1 - interface description"),
             verify(m, filter_interface(LOOPBACK_NAME), [LOOPBACK_NAME, LOOPBACK_IP],
                    "Change 2 - loopback interface"),
